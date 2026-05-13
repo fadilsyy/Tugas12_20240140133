@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Herta — Business Card Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-overlay"></div>
+  <div class="crystal-particles" id="particles"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <p class="header-label">✦ HERTA SPACE STATION · CARD CRAFTING UNIT ✦</p>
+      <h1 class="header-title">Business Card<br /><span class="header-title-accent">Builder</span></h1>
+      <p class="header-sub">Isi data, pilih tema, lalu klik kartu untuk membalik sisi depan dan belakang.</p>
+    </header>
+
+    <div class="main-grid">
+
+      <!-- Card Preview -->
+      <div class="card-area">
+        <p class="section-label">✦ PREVIEW KARTU</p>
+        <div class="perspective-wrap">
+          <div class="card" id="card">
+
+            <!-- FRONT -->
+            <div class="card-face card-front" id="cardFront">
+              <div class="card-corner-deco tl"></div>
+              <div class="card-corner-deco tr"></div>
+              <div class="card-corner-deco bl"></div>
+              <div class="card-corner-deco br"></div>
+
+              <div class="card-top-row">
+                <div class="card-avatar" id="avatarText">HK</div>
+                <span class="card-side-label">FRONT</span>
+              </div>
+
+              <div class="card-bottom-info">
+                <p class="card-category">Personal Profile</p>
+                <h2 class="card-name" id="previewName">Nama Kamu</h2>
+                <p class="card-role" id="previewRole">Web Developer</p>
+                <p class="card-theme-badge" id="previewTheme">The Herta</p>
+                <p class="card-date" id="previewDate">2026-05-13</p>
+              </div>
+
+              <div class="card-glow-line"></div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back" id="cardBack">
+              <div class="card-corner-deco tl"></div>
+              <div class="card-corner-deco tr"></div>
+              <div class="card-corner-deco bl"></div>
+              <div class="card-corner-deco br"></div>
+
+              <div class="back-top">
+                <div>
+                  <h2 class="back-title">CONTACT</h2>
+                  <p class="back-email" id="previewEmail">email@email.com</p>
+                  <p class="back-major" id="previewMajor">Teknologi Informasi</p>
+                </div>
+                <div class="back-id-badge">ID</div>
+              </div>
+
+              <div class="qr-area">
+                <div id="qrcode" class="qr-box"></div>
+                <p class="qr-label">Scan untuk buka profil</p>
+              </div>
+
+              <div class="card-glow-line"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Flip hint -->
+        <p class="flip-hint">↩ Klik kartu untuk membalik</p>
+      </div>
+
+      <!-- Form Panel -->
+      <div class="form-panel">
+        <h2 class="form-title">Customize <span class="accent-text">Card</span></h2>
+        <p class="form-sub">Atur data kartu digitalmu di sini.</p>
+
+        <div class="form-fields">
+
+          <div class="field-group">
+            <label class="field-label">Nama Lengkap</label>
+            <input type="text" id="nameInput" placeholder="e.g. Herta Kurumazaki" class="field-input" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Email</label>
+            <input type="email" id="emailInput" placeholder="e.g. herta@ipc.space" class="field-input" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Jurusan / Bidang</label>
+            <input type="text" id="majorInput" placeholder="e.g. Ilmu Komputer" class="field-input" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Role / Jabatan</label>
+            <select id="roleInput" class="field-input">
+              <option>Web Developer</option>
+              <option>UI Designer</option>
+              <option>Cyber Security</option>
+              <option>Backend Developer</option>
+              <option>Data Scientist</option>
+              <option>Mobile Developer</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Tema Kartu</label>
+            <select id="themeInput" class="field-input">
+              <option value="The Herta">The Herta — Ice Crystal</option>
+              <option value="Void Dark">Void Dark — Abyss</option>
+              <option value="Amber Gold">Amber Gold — Monarch</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Tanggal</label>
+            <input type="date" id="dateInput" class="field-input" />
+          </div>
+
+          <button id="applyBtn" class="apply-btn">
+            <span class="btn-glow"></span>
+            ✦ Terapkan Data
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="page-footer">
+      <p>✦ Crafted with the wisdom of The Herta ✦ Honkai: Star Rail Tribute ✦</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
